@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@500;700&display=swap');
+
+:root {
+  --ink: #2f2440;
+  --cream: #fff6e5;
+  --yellow: #ffd166;
+  --pink: #ff8fab;
+  --blue: #7dd3fc;
+  --green: #8ce99a;
+  --purple: #b197fc;
+  --shadow: 0 6px 0 var(--ink);
+  font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, #ffe9a8 0%, transparent 45%),
+    radial-gradient(circle at 80% 10%, #cdeffd 0%, transparent 40%),
+    linear-gradient(180deg, #a7e8ff 0%, #d9f7c5 100%);
+  background-attachment: fixed;
+}
+
+.app {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 48px;
+  overflow: hidden;
+}
+
+.app__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+}
+
+/* ---------- Nubes decorativas ---------- */
+.clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  width: 140px;
+  height: 60px;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 60px;
+  opacity: 0.9;
+  animation: float 9s ease-in-out infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: 20px;
+  border-bottom-color: transparent;
+}
+
+.cloud::after {
+  width: 46px;
+  height: 46px;
+  top: -24px;
+  right: 24px;
+  border-bottom-color: transparent;
+}
+
+.cloud--1 { top: 8%; left: 4%; }
+.cloud--2 { top: 22%; right: 6%; transform: scale(0.7); animation-delay: -3s; }
+.cloud--3 { bottom: 8%; left: 12%; transform: scale(0.55); animation-delay: -6s; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
+}
+
+/* ---------- Panel ---------- */
+.panel {
+  background: var(--cream);
+  border: 5px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--ink);
+  padding: 28px 24px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.title {
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2rem, 7vw, 3rem);
+  margin: 0;
+  letter-spacing: 1px;
+  color: var(--pink);
+  -webkit-text-stroke: 3px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 5px 0 var(--ink);
+}
+
+.title--wobble {
+  animation: wobble 3s ease-in-out infinite;
+}
+
+.title--pop {
+  color: var(--yellow);
+  animation: pop 1.2s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 2deg; }
+}
+
+@keyframes pop {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.06; }
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.75;
+  font-style: italic;
+}
+
+/* ---------- Formulario ---------- */
+.gate__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.gate__label {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.25rem;
+}
+
+.input {
+  font-family: inherit;
+  font-size: 1.05rem;
+  padding: 12px 16px;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  outline: none;
+  box-shadow: inset 0 -4px 0 rgba(47, 36, 64, 0.12);
+}
+
+.input:focus {
+  border-color: var(--purple);
+}
+
+.input--error {
+  border-color: #ff5c5c;
+  animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+  25% { translate: -8px 0; }
+  75% { translate: 8px 0; }
+}
+
+.btn {
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.2rem;
+  padding: 12px 28px;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: translate 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn:hover {
+  background: var(--green);
+}
+
+.btn:active {
+  translate: 0 6px;
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn--ghost {
+  background: var(--blue);
+  font-size: 1rem;
+  padding: 10px 22px;
+}
+
+.game-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn--exit {
+  background: var(--pink);
+  font-size: 1rem;
+  padding: 10px 22px;
+}
+
+.error-bubble {
+  margin: 0;
+  background: var(--pink);
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  padding: 8px 16px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Tablero ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.card {
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.card--revealed .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+  backface-visibility: hidden;
+  font-size: clamp(1.6rem, 8vw, 2.4rem);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.card__face--back {
+  background: repeating-linear-gradient(45deg, var(--purple) 0 10px, #c9b6ff 10px 20px);
+  font-family: 'Baloo 2', cursive;
+  color: #fff;
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+}
+
+.card__face--front {
+  background: #fff;
+  transform: rotateY(180deg);
+}
+
+.card--matched .card__face--front {
+  background: var(--green);
+  animation: pop 0.6s ease;
+}
+
+.card--matched {
+  cursor: default;
+}
+
+/* ---------- Premio ---------- */
+.prize__image {
+  display: block;
+  width: min(100%, 390px);
+  height: auto;
+}
+
+.prize {
+  width: min(100%, 780px);
+  margin: 0 auto;
+  padding-inline: clamp(20px, 5vw, 52px);
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Cg fill='%23ff8fab' fill-opacity='.11'%3E%3Cg transform='translate(18 20)'%3E%3Cellipse cy='-7' rx='4' ry='6'/%3E%3Cellipse cy='7' rx='4' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='4'/%3E%3Cellipse cx='7' rx='6' ry='4'/%3E%3Cellipse transform='rotate(45)' cy='-6' rx='3.5' ry='5'/%3E%3Cellipse transform='rotate(-45)' cy='-6' rx='3.5' ry='5'/%3E%3Ccircle r='3' fill='%23ffd166'/%3E%3C/g%3E%3Cg transform='translate(73 68)'%3E%3Cellipse cy='-7' rx='4' ry='6'/%3E%3Cellipse cy='7' rx='4' ry='6'/%3E%3Cellipse cx='-7' rx='6' ry='4'/%3E%3Cellipse cx='7' rx='6' ry='4'/%3E%3Cellipse transform='rotate(45)' cy='-6' rx='3.5' ry='5'/%3E%3Cellipse transform='rotate(-45)' cy='-6' rx='3.5' ry='5'/%3E%3Ccircle r='3' fill='%23ffd166'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 92px 92px;
+}
+
+.prize--minimal {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding-block: 28px;
+}
+
+.prize__image--banner {
+  width: min(100%, 760px);
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 10px 0 rgba(45, 26, 31, 0.15);
+}
+
+.prize__button {
+  margin-top: 4px;
+}
+
+.invitation {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 780px);
+  margin-top: -104px;
+  text-align: center;
+  color: #5a3021;
+}
+
+.invitation__eyebrow {
+  margin: -12px 0 0;
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.invitation__title {
+  margin: 2px 0 14px;
+  color: #d65d64;
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  line-height: 0.93;
+  text-wrap: balance;
+}
+
+.invitation__intro {
+  margin: 0 auto 24px;
+  font-family: 'Baloo 2', cursive;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.invitation__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  text-align: left;
+}
+
+.invitation__detail {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 10px;
+  align-items: start;
+  min-width: 0;
+  padding: 18px 16px;
+  border: 0;
+  border-bottom: 2px dashed rgba(214, 93, 100, 0.28);
+}
+
+.invitation__detail:nth-child(odd) {
+  border-right: 2px dashed rgba(214, 93, 100, 0.28);
+}
+
+.invitation__detail:nth-child(n + 3) {
+  border-bottom: 0;
+  padding-top: 24px;
+}
+
+.invitation__icon {
+  display: grid;
+  place-items: center;
+  min-height: 58px;
+  font-size: 2.8rem;
+}
+
+.invitation__detail h2 {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 2px 12px;
+  border-radius: 12px;
+  color: #a44535;
+  background: rgba(255, 143, 171, 0.28);
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.35rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.invitation__detail p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.invitation mark {
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: #ffe58c;
+  color: inherit;
+}
+
+.invitation__closing {
+  display: inline-block;
+  margin: 24px 0 0;
+  padding: 8px 18px;
+  border-radius: 14px;
+  background: rgba(255, 143, 171, 0.28);
+  color: #7d392c;
+  font-family: 'Baloo 2', cursive;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.prize__message {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+@media (max-width: 420px) {
+  .board {
+    gap: 8px;
+  }
+
+  .panel {
+    padding: 22px 14px 26px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .invitation__details {
+    grid-template-columns: 1fr;
+  }
+
+  .invitation {
+    margin-top: -72px;
+  }
+
+  .invitation__detail,
+  .invitation__detail:nth-child(odd),
+  .invitation__detail:nth-child(n + 3) {
+    border-right: 0;
+    border-bottom: 2px dashed rgba(214, 93, 100, 0.28);
+    padding-top: 16px;
+  }
+
+  .invitation__detail:last-child {
+    border-bottom: 0;
+  }
+
+  .invitation__detail {
+    grid-template-columns: 48px 1fr;
+    padding: 12px;
+  }
+
+  .invitation__icon {
+    min-height: 48px;
+    font-size: 2.2rem;
+  }
+}
